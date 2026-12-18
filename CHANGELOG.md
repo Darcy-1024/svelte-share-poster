@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-18
+
+### Fixed
+
+- Infer missing `width` and `height` attributes from `viewBox` in `svgMarkupToDataUrl` so SVG data URLs render and crop accurately in Chromium `CanvasRenderingContext2D.drawImage()`.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added

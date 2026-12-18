@@ -214,6 +214,13 @@ export function svgMarkupToDataUrl(svgMarkup: string, color?: string, size?: num
     if (size && Number.isFinite(size) && size > 0) {
       opening = opening.replace(/\s(?:width|height)\s*=\s*(?:"[^"]*"|'[^']*')/gi, '');
       opening += ' width="' + size + '" height="' + size + '"';
+    } else if (!/\swidth\s*=/.test(opening) || !/\sheight\s*=/.test(opening)) {
+      const vbMatch = opening.match(/\sviewBox\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+      const parts = (vbMatch?.[1] ?? vbMatch?.[2] ?? '').trim().split(/[\s,]+/).map(Number);
+      if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+        if (!/\swidth\s*=/.test(opening)) opening += ' width="' + parts[2] + '"';
+        if (!/\sheight\s*=/.test(opening)) opening += ' height="' + parts[3] + '"';
+      }
     }
     return opening + (selfClosing ? '/>' : '>');
   });
