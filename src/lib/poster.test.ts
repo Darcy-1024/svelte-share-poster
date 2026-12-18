@@ -62,6 +62,11 @@ test('svgMarkupToDataUrl encodes Unicode and replaces color, namespace and dimen
   assert.match(markup, /width="64" height="64"/);
   assert.match(markup, /fill="#008877">你好/);
   assert.doesNotMatch(markup, /currentColor|width="10"/);
+
+  const inferred = svgMarkupToDataUrl('<svg viewBox="0 0 900 500"><rect width="900" height="500"/></svg>');
+  const inferredMarkup = decodeURIComponent(inferred.split(',')[1]);
+  assert.match(inferredMarkup, /\swidth="900"/);
+  assert.match(inferredMarkup, /\sheight="500"/);
 });
 
 test('image and theme source helpers support SSR and invalid selectors', () => {

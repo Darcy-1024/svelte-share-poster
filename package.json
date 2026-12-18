@@ -1,6 +1,6 @@
 {
   "name": "svelte-share-poster",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "A Svelte 5 share poster preview modal and TypeScript Canvas poster generator.",
   "license": "MIT",
